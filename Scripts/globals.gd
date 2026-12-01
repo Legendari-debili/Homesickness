@@ -4,6 +4,9 @@ extends Node
 var ep := 15
 var pos_y := 0
 var level_count := 3
+var play_animation = false
+var play_animation2 = false
+
 
 # Variables which can only be resetted using full_reset #
 var in_game := false

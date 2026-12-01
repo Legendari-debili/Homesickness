@@ -6,6 +6,7 @@ const LOST_EP_PER_BOUNCE := 1
 const LAUNCH_LOSS_COEFFICIENT := 2
 const LOST_EP_PER_LAUNCH := LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
 
+var pc_blownup = true
 @onready var bounce_audio = $BounceAudio
 @onready var launch_audio = $LaunchAudio
 @onready var lose_audio = $LoseAudio
@@ -29,10 +30,14 @@ func _physics_process(delta: float) -> void:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY * LAUNCH_LOSS_COEFFICIENT)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_LAUNCH, 0, INF)
 			launch_audio.play()
+			Globals.play_animation2= true
 		else:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_BOUNCE, 0, INF)
 			bounce_audio.play()
+			Globals.play_animation= true
+
+
 
 	var direction := Input.get_axis("left", "right")
 	if direction:
@@ -79,3 +84,8 @@ func _on_try_again_pressed() -> void:
 	lose_label.visible = false
 	get_tree().paused = false
 	get_tree().call_deferred("reload_current_scene")
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	Globals.play_animation = false
+	Globals.play_animation2 = false

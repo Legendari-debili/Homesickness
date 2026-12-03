@@ -1,27 +1,140 @@
 [gd_scene format=3 uid="uid://k4brlpxyg81a"]
 
 [ext_resource type="Script" uid="uid://c01g7lm52nvr8" path="res://Scripts/player.gd" id="1_41u45"]
+<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://wmpi5kat83qq" path="res://Images/animation_fucked.png" id="2_w86wi"]
 [ext_resource type="Script" uid="uid://bfrt60yaogsro" path="res://Scenes/Objects/animation_player.gd" id="3_41bqp"]
+=======
+[ext_resource type="Texture2D" uid="uid://wmpi5kat83qq" path="res://Images/animation_fucked.png" id="2_41bqp"]
+[ext_resource type="Script" uid="uid://bfrt60yaogsro" path="res://Scenes/Objects/animation_player.gd" id="3_j8djf"]
+>>>>>>> Stashed changes
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_41u45"]
+
+[sub_resource type="Animation" id="Animation_gla3l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox/Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox/Icon:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.4]
+}
+
+[sub_resource type="Animation" id="Animation_6nxf0"]
+resource_name = "new_animation"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox/Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.16666667, 0.2, 0.23333333, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 3, 2, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox/Icon:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 0.13333334, 0.23333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0.4, 0.6, 0.4]
+}
+
+[sub_resource type="Animation" id="Animation_41bqp"]
+resource_name = "new_animation_2"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox/Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.36666667, 0.4, 0.43333334, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 3, 2, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox/Icon:scale:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 0.2, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0.4, 0.9, 0.4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w2ix2"]
+_data = {
+&"RESET": SubResource("Animation_gla3l"),
+&"new_animation": SubResource("Animation_6nxf0"),
+&"new_animation_2": SubResource("Animation_41bqp")
+}
 
 [node name="Body" type="CharacterBody2D" unique_id=1299786430 groups=["Player"]]
 script = ExtResource("1_41u45")
 
+<<<<<<< Updated upstream
 [node name="Icon" type="Sprite2D" parent="." unique_id=1825733889]
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_w86wi")
 vframes = 4
 
+=======
+>>>>>>> Stashed changes
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=440127817]
 shape = SubResource("CircleShape2D_41u45")
 
 [node name="Camera" type="Camera2D" parent="Hitbox" unique_id=1248758810]
 
+<<<<<<< Updated upstream
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1229610292]
 libraries/ = SubResource("AnimationLibrary_j8djf")
 playback_auto_capture = false
 script = ExtResource("3_41bqp")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+=======
+[node name="Icon" type="Sprite2D" parent="Hitbox" unique_id=1825733889]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_41bqp")
+vframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Hitbox/Icon" unique_id=149667965]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_w2ix2")
+playback_auto_capture = false
+script = ExtResource("3_j8djf")
+
+[connection signal="animation_finished" from="Hitbox/Icon/AnimationPlayer" to="Hitbox/Icon/AnimationPlayer" method="_on_animation_finished"]
+>>>>>>> Stashed changes

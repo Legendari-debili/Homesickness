@@ -33,14 +33,22 @@ func _physics_process(delta: float) -> void:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY * LAUNCH_LOSS_COEFFICIENT)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_LAUNCH, 0, INF)
 			launch_audio.play()
+<<<<<<< Updated upstream
 			Globals.play_animation2= true
+=======
+			Globals.fuck_tits = true
+>>>>>>> Stashed changes
 		else:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_BOUNCE, 0, INF)
 			bounce_audio.play()
+<<<<<<< Updated upstream
 			Globals.play_animation= true
 
 
+=======
+			Globals.fuck = true
+>>>>>>> Stashed changes
 
 	var direction := Input.get_axis("left", "right")
 	if direction:
@@ -56,7 +64,7 @@ func _process(_delta: float) -> void:
 		lose_audio.play()
 		if Globals.ep == 0: stats_label.text = "EP: 0\nLevels: " + str(Globals.level_count)
 		get_tree().paused = true
-	
+		
 		await get_tree().create_timer(5).timeout
 		
 		menu_button_lost.visible = true

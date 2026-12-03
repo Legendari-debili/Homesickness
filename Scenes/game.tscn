@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://gocn1jvg3j3m" path="res://Images/Text/win.png" id="11_sx1sf"]
 [ext_resource type="AudioStream" uid="uid://ggmm4iu4txtl" path="res://SFX/Eiropas_Parlaments.mp3" id="12_5fn2v"]
 [ext_resource type="Texture2D" uid="uid://bu4drgri02s4q" path="res://Images/Text/lose.png" id="12_qaynj"]
-[ext_resource type="Texture2D" uid="uid://dkn8vput0lhrh" path="res://Images/brick.png" id="13_exi56"]
+[ext_resource type="Texture2D" uid="uid://dkn8vput0lhrh" path="res://Images/Brick.png" id="13_exi56"]
 [ext_resource type="Script" uid="uid://bfpusqvgvmclj" path="res://Scripts/home_touch.gd" id="13_ph1u7"]
 [ext_resource type="Texture2D" uid="uid://cvgxtek0w6bb1" path="res://Images/Background/ass.png" id="16_exi56"]
 [ext_resource type="Texture2D" uid="uid://cxnngckmwfa7a" path="res://Images/Background/DREAMS.png" id="17_7t8sx"]

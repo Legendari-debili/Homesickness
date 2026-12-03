@@ -33,10 +33,12 @@ func _physics_process(delta: float) -> void:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY * LAUNCH_LOSS_COEFFICIENT)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_LAUNCH, 0, INF)
 			launch_audio.play()
+			Globals.fuck_tits = true
 		else:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_BOUNCE, 0, INF)
 			bounce_audio.play()
+			Globals.fuck = true
 
 	var direction := Input.get_axis("left", "right")
 	if direction:

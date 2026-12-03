@@ -1,26 +1,29 @@
 extends CharacterBody2D
 
+# Constants #
 const JUMP_VELOCITY := 30.0
 const SPEED := 50.0
 const LOST_EP_PER_BOUNCE := 1
 const LAUNCH_LOSS_COEFFICIENT := 2
 const LOST_EP_PER_LAUNCH := LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
 
-var pc_blownup = true
+# Buttons #
+@onready var menu_button_paused = $GUI/MenuButtonPaused
+@onready var menu_button_lost = $GUI/MenuButtonLost
+@onready var resume_button = $GUI/ResumeButton
+@onready var try_again_button = $GUI/TryAgainButton
+
+# Labels #
+@onready var stats_label = $GUI/StatsLabel
+@onready var pause_label = $GUI/PauseLabel
+@onready var lose_label = $GUI/Lose
+
+# Audio #
 @onready var bounce_audio = $BounceAudio
 @onready var launch_audio = $LaunchAudio
 @onready var lose_audio = $LoseAudio
-@onready var stats_label = $StatsLabel
 
-@onready var menu_button_paused = $MenuButtonPaused
-@onready var menu_button_lost = $MenuButtonLost
-@onready var resume_button = $ResumeButton
-@onready var try_again_button = $TryAgainButton
-
-@onready var pause_label = $PauseLabel
-@onready var lose_label = $Lose
-
-
+# Behaviour #
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -67,6 +70,7 @@ func _process(_delta: float) -> void:
 		resume_button.visible = true
 		pause_label.visible = true
 
+# Signals #
 func _on_menu_pressed() -> void:
 	Globals.reset_global_variables(true)
 	get_tree().paused = false

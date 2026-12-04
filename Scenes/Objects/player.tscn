@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c01g7lm52nvr8" path="res://Scripts/player.gd" id="1_41u45"]
 [ext_resource type="Texture2D" uid="uid://bsbivoc7cqi8p" path="res://Images/animation_fucked.png" id="2_41bqp"]
 [ext_resource type="Script" uid="uid://bqwf5hcr8v38k" path="res://Scripts/animation_player.gd" id="3_41bqp"]
+[ext_resource type="Script" uid="uid://bfrt60yaogsro" path="res://Scripts/animation_player.gd" id="3_j8djf"]
 
 [sub_resource type="Animation" id="Animation_gla3l"]
 length = 0.001

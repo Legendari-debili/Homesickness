@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://37d4fewwmyet" path="res://Scripts/scripts.gd" id="1_8xqqj"]
 [ext_resource type="Texture2D" uid="uid://knqfh0q0peou" path="res://Images/Text/back.png" id="2_j8iod"]
+[ext_resource type="FontFile" uid="uid://dletofr8xn4rs" path="res://Miscellaneous/Diabolik.ttf" id="2_xwoq6"]
+[ext_resource type="Texture2D" uid="uid://c6dqyj5742ylf" path="res://Images/super_evil_daven.png" id="4_d5xgc"]
 
 [node name="Control" type="Control" unique_id=674740955]
 layout_mode = 3
@@ -32,6 +34,35 @@ offset_right = -218.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_xwoq6")
+theme_override_font_sizes/normal_font_size = 22
+text = "Made by Sudigs Panks a.k.a. Sh*tty Punk (SP) and Diminians
+Sudigs Panks- Main artist, Dumb f*ck, credits writer, reason for gramatical eroors
+Diminians- Main Programmer, Music maker, another dumb f*ck, 
+Begimots, Leviatans, Murziks, Chips- main stress releaf, cute mf, cats 
+Depustutes, Inokentijs Marpls - just some great music bands that SP enjoyed
+Hack Club - reason why this game development started and keeps going :3
+T-Thanks to you for playing, n-n-not like i am a tsundere b-baka
+
+GitHub contacts: @Rubix-Dev1 (Diminians) and @sudigs-panks (no shit)
+E-mail: heavymetalist@yahoo.com (SP a.k.a. H&M)
+Phone number: buy me dinner first (SP)
+
+Cheers from Diminians!
+|$$|
+\\U/
+
+
+Cherry from SP
+
+       _
+     / \\_
+   /       \\
+   |
+ _|_
+/   \\
+\\__/
+ "
 fit_content = true
 
 [node name="Button" type="Button" parent="." unique_id=369058750]
@@ -42,5 +73,19 @@ offset_right = 1292.0
 offset_bottom = 649.0
 icon = ExtResource("2_j8iod")
 expand_icon = true
+
+[node name="SuperEvilDaven" type="Sprite2D" parent="." unique_id=1848917332]
+position = Vector2(607, 355)
+texture = ExtResource("4_d5xgc")
+
+[node name="Label" type="Label" parent="." unique_id=533180779]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 495.0
+offset_right = 566.0
+offset_bottom = 520.0
+theme_override_fonts/font = ExtResource("2_xwoq6")
+theme_override_font_sizes/font_size = 63
+text = "Super Evil Daven"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

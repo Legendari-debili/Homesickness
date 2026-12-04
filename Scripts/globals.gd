@@ -4,6 +4,8 @@ extends Node
 var ep: int = 15
 var pos_y: int = 0
 var level_count: int = 3
+var fuck: bool = false
+var fuck_tits: bool = false
 
 # Variables which can only be resetted using full_reset #
 var in_game: bool = false

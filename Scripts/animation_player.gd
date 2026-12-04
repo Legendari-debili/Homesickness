@@ -7,7 +7,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if Globals.fuck_tits:
 		play("jiggle_physics_bigger_tits")
 	else:
@@ -17,7 +17,8 @@ func _process(_delta: float) -> void:
 
 
 
-func _on_animation_finished(_anim_name: StringName) -> void:
+func _on_animation_finished(anim_name: StringName) -> void:
+	
 	Globals.fuck = false #SP here, no more fucking for you my friend 
 	Globals.fuck_tits = false #no more fucking tits, and i loved those mountains, dearly and friendly and shitlly and sillyly SP
 #BTW I MANAGED TO BREAK EVERTHING WHILE MERGING BRANCHES TRYING TO GET THIS INTO MY BRANCH, FUCK ME, DEARKY FRIENDLY AND FUCKLY SP

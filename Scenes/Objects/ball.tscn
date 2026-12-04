@@ -174,12 +174,11 @@ scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_41bqp")
 vframes = 4
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Icon" unique_id=2109798707]
-root_node = NodePath("../..")
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Icon" unique_id=91461722]
 libraries/ = SubResource("AnimationLibrary_w2ix2")
 script = ExtResource("3_41bqp")
 
-[node name="SHIT" type="AudioStreamPlayer2D" parent="Icon/AnimationPlayer" unique_id=263893786]
+[node name="SHIT" type="AudioStreamPlayer2D" parent="Icon/AnimationPlayer2" unique_id=1114632678]
 process_mode = 3
 stream = SubResource("AudioStreamMP3_gla3l")
 volume_db = 24.0
@@ -189,4 +188,4 @@ shape = SubResource("CircleShape2D_41u45")
 
 [node name="Camera" type="Camera2D" parent="Hitbox" unique_id=1248758810]
 
-[connection signal="animation_finished" from="Icon/AnimationPlayer" to="Icon/AnimationPlayer" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Icon/AnimationPlayer2" to="Icon/AnimationPlayer2" method="_on_animation_finished"]

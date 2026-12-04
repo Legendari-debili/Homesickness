@@ -1,5 +1,6 @@
 extends Node
 
+
 ## GLOBAL VARIABLES ##
 var ep: int = 15
 var pos_y: int = 0

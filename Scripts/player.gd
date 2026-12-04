@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
 # Constants #
-const JUMP_VELOCITY := 30.0
-const SPEED := 50.0
-const LOST_EP_PER_BOUNCE := 1
-const LAUNCH_LOSS_COEFFICIENT := 2
-const LOST_EP_PER_LAUNCH := LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
+const JUMP_VELOCITY: int = 30
+const SPEED: int = 50
+const LOST_EP_PER_BOUNCE: int = 1
+const LAUNCH_LOSS_COEFFICIENT: int = 2
+const LOST_EP_PER_LAUNCH: int = LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
 
 # Buttons #
 @onready var menu_button_paused = $GUI/MenuButtonPaused
@@ -22,6 +22,22 @@ const LOST_EP_PER_LAUNCH := LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
 @onready var bounce_audio = $BounceAudio
 @onready var launch_audio = $LaunchAudio
 @onready var lose_audio = $LoseAudio
+@onready var song1 = $Song1
+@onready var song2 = $Song2
+
+var rng = RandomNumberGenerator.new()
+
+func _ready() -> void:
+	while true:
+		var playing_song: AudioStreamPlayer2D
+		if rng.randi_range(0, 1):
+			playing_song = song1
+		else:
+			playing_song = song2
+		
+		playing_song.play()
+		await playing_song.finished
+			
 
 # Behaviour #
 func _physics_process(delta: float) -> void:

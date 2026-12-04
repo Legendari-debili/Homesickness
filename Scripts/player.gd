@@ -1,25 +1,45 @@
 extends CharacterBody2D
 
-const JUMP_VELOCITY := 30.0
-const SPEED := 50.0
-const LOST_EP_PER_BOUNCE := 1
-const LAUNCH_LOSS_COEFFICIENT := 2
-const LOST_EP_PER_LAUNCH := LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
+# Constants #
+const JUMP_VELOCITY: int = 30
+const SPEED: int = 50
+const LOST_EP_PER_BOUNCE: int = 1
+const LAUNCH_LOSS_COEFFICIENT: int = 2
+const LOST_EP_PER_LAUNCH: int = LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
 
+# Buttons #
+@onready var menu_button_paused = $GUI/MenuButtonPaused
+@onready var menu_button_lost = $GUI/MenuButtonLost
+@onready var resume_button = $GUI/ResumeButton
+@onready var try_again_button = $GUI/TryAgainButton
+
+# Labels #
+@onready var stats_label = $GUI/StatsLabel
+@onready var pause_label = $GUI/PauseLabel
+@onready var lose_label = $GUI/Lose
+
+# Audio #
 @onready var bounce_audio = $BounceAudio
 @onready var launch_audio = $LaunchAudio
 @onready var lose_audio = $LoseAudio
-@onready var stats_label = $StatsLabel
+@onready var song1 = $Song1
+@onready var song2 = $Song2
 
-@onready var menu_button_paused = $MenuButtonPaused
-@onready var menu_button_lost = $MenuButtonLost
-@onready var resume_button = $ResumeButton
-@onready var try_again_button = $TryAgainButton
+var rng = RandomNumberGenerator.new()
 
-@onready var pause_label = $PauseLabel
-@onready var lose_label = $Lose
+func _ready() -> void:
+	while true:
+		var playing_song: AudioStreamPlayer2D
+		if rng.randi_range(0, 1):
+			playing_song = song1
+		else:
+			playing_song = song2
+		
+		playing_song.play()
+		await playing_song.finished
+			
 
-
+# Behaviour #
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -29,10 +49,12 @@ func _physics_process(delta: float) -> void:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY * LAUNCH_LOSS_COEFFICIENT)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_LAUNCH, 0, INF)
 			launch_audio.play()
+			Globals.fuck_tits = true
 		else:
 			velocity.y = -(Globals.ep * JUMP_VELOCITY)
 			Globals.ep = clamp(Globals.ep - LOST_EP_PER_BOUNCE, 0, INF)
 			bounce_audio.play()
+			Globals.fuck = true
 
 	var direction := Input.get_axis("left", "right")
 	if direction:
@@ -62,6 +84,7 @@ func _process(_delta: float) -> void:
 		resume_button.visible = true
 		pause_label.visible = true
 
+# Signals #
 func _on_menu_pressed() -> void:
 	Globals.reset_global_variables(true)
 	get_tree().paused = false

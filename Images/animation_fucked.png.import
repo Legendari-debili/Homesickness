@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn4df03w2ih3e"
-path="res://.godot/imported/FUCKINGDREAMS.png-b49dda053e0ed5011bc2803ff09b880a.ctex"
+uid="uid://bsbivoc7cqi8p"
+path="res://.godot/imported/animation_fucked.png-826e9247692fa0f2a042145187d5761f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/shit/FUCKINGDREAMS.png"
-dest_files=["res://.godot/imported/FUCKINGDREAMS.png-b49dda053e0ed5011bc2803ff09b880a.ctex"]
+source_file="res://Images/animation_fucked.png"
+dest_files=["res://.godot/imported/animation_fucked.png-826e9247692fa0f2a042145187d5761f.ctex"]
 
 [params]
 

@@ -10,7 +10,7 @@ Controls:
 - Escape - pause
 
 Credits:
-- @Rubix_Dev1 - programmer, game & ui designer, music composer
+- @Rubix-Dev1 - programmer, game & ui designer, music composer
 - @sudigs-panks - artist, game designer, publisher
 - itch.io link: https://sudigs-panks.itch.io/homesickness
 (EP means eiropian parlament) - @sudigs-panks

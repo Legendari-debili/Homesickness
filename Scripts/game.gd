@@ -29,13 +29,13 @@ const END = preload("res://Scenes/end.tscn")
 func create_level(scene: Resource, pos: Vector2) -> void:
 	var level: TileMapLayer = scene.instantiate()
 	level.global_position = pos
-	var ep_spawns = level.get_children() as Array[Area2D]
+	var level_eps = Globals.get_children_in_group(level, "ep") as Array[Area2D]
 	
-	if rng.randi_range(0, 1) and !ep_spawns.is_empty():
-		var ep = ep_spawns.pick_random()
-		ep_spawns.erase(ep)
+	if rng.randi_range(0, 1) and !level_eps.is_empty():
+		var ep = level_eps.pick_random()
+		level_eps.erase(ep)
 	
-	for ep in ep_spawns: ep.queue_free()
+	for ep in level_eps: ep.queue_free()
 	add_child(level)
 
 func _ready() -> void:

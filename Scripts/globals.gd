@@ -20,3 +20,13 @@ func reset_global_variables(full_reset: bool = false) -> void:
 	if full_reset:
 		level_count = 3
 		in_game = false
+
+func get_children_in_group(node: Node, group: StringName, include_internal: bool = false) -> Array[Node]:
+	var children: Array[Node] = node.get_children(include_internal)
+	var children_in_group: Array[Node] = []
+	
+	for child in children:
+		if child.is_in_group(group):
+			children_in_group.append(child)
+			
+	return children_in_group

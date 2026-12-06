@@ -37,7 +37,6 @@ func _ready() -> void:
 		
 		playing_song.play()
 		await playing_song.finished
-			
 
 # Behaviour #
 func _physics_process(delta: float) -> void:
@@ -56,7 +55,7 @@ func _physics_process(delta: float) -> void:
 			bounce_audio.play()
 			Globals.fuck = true
 
-	var direction := Input.get_axis("left", "right")
+	var direction: float = Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * Globals.ep * SPEED
 	else:

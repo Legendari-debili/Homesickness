@@ -59,41 +59,6 @@ script = ExtResource("1_m6s4v")
 position = Vector2(0, -30)
 scale = Vector2(3, 3)
 
-[node name="Song1" type="AudioStreamPlayer2D" parent="Player" unique_id=1727050048 groups=["Song"]]
-position = Vector2(0, 10)
-scale = Vector2(0.33333334, 0.33333334)
-stream = ExtResource("22_mg4q0")
-volume_db = 5.0
-
-[node name="Song2" type="AudioStreamPlayer2D" parent="Player" unique_id=306319003 groups=["Song"]]
-position = Vector2(0, 10)
-scale = Vector2(0.33333334, 0.33333334)
-stream = ExtResource("23_vm72l")
-
-[node name="BounceAudio" type="AudioStreamPlayer2D" parent="Player" unique_id=1130543134]
-stream = ExtResource("5_o4phl")
-
-[node name="LaunchAudio" type="AudioStreamPlayer2D" parent="Player" unique_id=1510108722]
-stream = ExtResource("6_34uq3")
-
-[node name="LoseAudio" type="AudioStreamPlayer2D" parent="Player" unique_id=550873988]
-process_mode = 3
-stream = ExtResource("5_exi56")
-volume_db = 5.0
-
-[node name="WinAudio" type="AudioStreamPlayer2D" parent="Player" unique_id=1692842590]
-process_mode = 3
-stream = ExtResource("6_7t8sx")
-volume_db = 5.0
-
-[node name="GoHomeDuckerAudio" type="AudioStreamPlayer2D" parent="Player" unique_id=872436495]
-stream = ExtResource("10_ph1u7")
-volume_db = 5.0
-
-[node name="EPGainAudio" type="AudioStreamPlayer2D" parent="Player" unique_id=912103507]
-stream = ExtResource("12_5fn2v")
-volume_db = -10.0
-
 [node name="GUI" type="Control" parent="Player" unique_id=2125132145]
 layout_mode = 3
 anchors_preset = 0
@@ -206,6 +171,43 @@ theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("3_sx1sf")
 theme_override_font_sizes/font_size = 64
 text = "PAUSED"
+
+[node name="Audio" type="Node2D" parent="Player" unique_id=1905397302]
+
+[node name="Song1" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=1727050048 groups=["Song"]]
+position = Vector2(0, 10)
+scale = Vector2(0.33333334, 0.33333334)
+stream = ExtResource("22_mg4q0")
+volume_db = 5.0
+
+[node name="Song2" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=306319003 groups=["Song"]]
+position = Vector2(0, 10)
+scale = Vector2(0.33333334, 0.33333334)
+stream = ExtResource("23_vm72l")
+
+[node name="BounceAudio" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=1130543134]
+stream = ExtResource("5_o4phl")
+
+[node name="LaunchAudio" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=1510108722]
+stream = ExtResource("6_34uq3")
+
+[node name="LoseAudio" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=550873988]
+process_mode = 3
+stream = ExtResource("5_exi56")
+volume_db = 5.0
+
+[node name="WinAudio" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=1692842590]
+process_mode = 3
+stream = ExtResource("6_7t8sx")
+volume_db = 5.0
+
+[node name="GoHomeDuckerAudio" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=872436495]
+stream = ExtResource("10_ph1u7")
+volume_db = 5.0
+
+[node name="EPGainAudio" type="AudioStreamPlayer2D" parent="Player/Audio" unique_id=912103507]
+stream = ExtResource("12_5fn2v")
+volume_db = -10.0
 
 [node name="Start" type="TileMapLayer" parent="." unique_id=858672923]
 show_behind_parent = true

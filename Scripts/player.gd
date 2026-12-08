@@ -1,11 +1,6 @@
 extends CharacterBody2D
 
-# Constants #
-const JUMP_VELOCITY: int = 30
-const SPEED: int = 50
-const LOST_EP_PER_BOUNCE: int = 1
-const LAUNCH_LOSS_COEFFICIENT: int = 2
-const LOST_EP_PER_LAUNCH: int = LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
+var player = Player.new()
 
 # Buttons #
 @onready var menu_button_paused = $GUI/MenuButtonPaused
@@ -19,11 +14,11 @@ const LOST_EP_PER_LAUNCH: int = LOST_EP_PER_BOUNCE * LAUNCH_LOSS_COEFFICIENT
 @onready var lose_label = $GUI/Lose
 
 # Audio #
-@onready var bounce_audio = $BounceAudio
-@onready var launch_audio = $LaunchAudio
-@onready var lose_audio = $LoseAudio
-@onready var song1 = $Song1
-@onready var song2 = $Song2
+@onready var bounce_audio = $Audio/BounceAudio
+@onready var launch_audio = $Audio/LaunchAudio
+@onready var lose_audio = $Audio/LoseAudio
+@onready var song1 = $Audio/Song1
+@onready var song2 = $Audio/Song2
 
 var rng = RandomNumberGenerator.new()
 
@@ -45,21 +40,21 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_floor():
 		if Input.is_action_pressed("launch"):
-			velocity.y = -(Globals.ep * JUMP_VELOCITY * LAUNCH_LOSS_COEFFICIENT)
-			Globals.ep = clamp(Globals.ep - LOST_EP_PER_LAUNCH, 0, INF)
+			velocity.y = -(Globals.ep * player.jump_velocity * player.launch_loss_coefficient)
+			Globals.ep = clamp(Globals.ep - player.lost_ep_per_launch, 0, INF)
 			launch_audio.play()
 			Globals.fuck_tits = true
 		else:
-			velocity.y = -(Globals.ep * JUMP_VELOCITY)
-			Globals.ep = clamp(Globals.ep - LOST_EP_PER_BOUNCE, 0, INF)
+			velocity.y = -(Globals.ep * player.jump_velocity)
+			Globals.ep = clamp(Globals.ep - player.lost_ep_per_bounce, 0, INF)
 			bounce_audio.play()
 			Globals.fuck = true
 
 	var direction: float = Input.get_axis("left", "right")
 	if direction:
-		velocity.x = direction * Globals.ep * SPEED
+		velocity.x = direction * Globals.ep * player.speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, Globals.ep * SPEED)
+		velocity.x = move_toward(velocity.x, 0, Globals.ep * player.speed)
 	
 	move_and_slide()
 
